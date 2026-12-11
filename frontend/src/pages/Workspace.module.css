@@ -1,0 +1,151 @@
+.page {
+  padding: 1.5rem 1.75rem 2.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-family: var(--fb-font-display);
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  margin: 0.35rem 0 0;
+  color: var(--fb-slate-600);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.projectLink {
+  display: block;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--fb-slate-200);
+  border-radius: var(--fb-radius);
+  box-shadow: var(--fb-shadow);
+  transition: transform 180ms ease, border-color 180ms ease;
+  animation: fadeUp 380ms ease both;
+}
+
+.projectLink:hover {
+  transform: translateY(-2px);
+  border-color: var(--fb-teal);
+}
+
+.projectKey {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--fb-teal);
+  margin-bottom: 0.45rem;
+}
+
+.projectLink h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.projectLink p {
+  margin: 0.45rem 0 0;
+  color: var(--fb-slate-600);
+  font-size: 0.92rem;
+}
+
+.createForm,
+.inlineForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.createForm input,
+.inlineForm input,
+.inlineForm select,
+.panel input,
+.panel select,
+.panel textarea {
+  border: 1px solid var(--fb-slate-300);
+  border-radius: var(--fb-radius-sm);
+  padding: 0.55rem 0.75rem;
+  background: white;
+}
+
+.createForm button,
+.inlineForm button,
+.panel button {
+  border: none;
+  border-radius: var(--fb-radius-sm);
+  padding: 0.55rem 0.9rem;
+  background: var(--fb-teal);
+  color: white;
+  font-weight: 600;
+}
+
+.heroEmpty {
+  max-width: 480px;
+  margin: 4rem auto;
+  text-align: center;
+  animation: fadeUp 420ms ease both;
+}
+
+.heroEmpty h1 {
+  font-family: var(--fb-font-display);
+  font-size: 2.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.heroEmpty p {
+  color: var(--fb-slate-600);
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--fb-slate-200);
+  border-radius: var(--fb-radius);
+  padding: 1.25rem;
+  box-shadow: var(--fb-shadow);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--fb-slate-200);
+}
+
+.ghost {
+  background: transparent !important;
+  color: var(--fb-slate-700) !important;
+  border: 1px solid var(--fb-slate-300) !important;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

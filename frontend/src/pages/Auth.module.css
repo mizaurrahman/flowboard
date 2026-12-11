@@ -1,0 +1,110 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--fb-grid);
+  background-size: 24px 24px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 2.5rem 2rem 2rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--fb-slate-200);
+  border-radius: 20px;
+  box-shadow: var(--fb-shadow-lg);
+  animation: rise 420ms ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand {
+  font-family: var(--fb-font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.35rem;
+  color: var(--fb-slate-950);
+}
+
+.lead {
+  margin: 0 0 1.75rem;
+  color: var(--fb-slate-600);
+}
+
+.form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fb-slate-700);
+}
+
+.input {
+  border: 1px solid var(--fb-slate-300);
+  border-radius: var(--fb-radius-sm);
+  padding: 0.7rem 0.85rem;
+  background: white;
+}
+
+.button {
+  margin-top: 0.35rem;
+  border: none;
+  border-radius: var(--fb-radius-sm);
+  padding: 0.8rem 1rem;
+  background: var(--fb-teal);
+  color: white;
+  font-weight: 600;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.button:hover {
+  background: var(--fb-teal-dark);
+}
+
+.button:active {
+  transform: scale(0.99);
+}
+
+.error {
+  color: var(--fb-danger);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.switch {
+  margin-top: 1.25rem;
+  text-align: center;
+  color: var(--fb-slate-600);
+}
+
+.switch a {
+  color: var(--fb-teal);
+  font-weight: 600;
+}

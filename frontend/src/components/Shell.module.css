@@ -1,0 +1,122 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--fb-slate-200);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--fb-font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: var(--fb-slate-950);
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--fb-teal);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 0.75rem;
+  font-family: var(--fb-font-body);
+  font-weight: 700;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 0;
+}
+
+.nav {
+  padding: 1.25rem 0.85rem;
+  border-right: 1px solid var(--fb-slate-200);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.nav a {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--fb-radius-sm);
+  color: var(--fb-slate-700);
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.nav a:hover,
+.navActive {
+  background: var(--fb-teal-soft);
+  color: var(--fb-teal-dark);
+}
+
+.main {
+  min-width: 0;
+  min-height: 0;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.userMenu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--fb-slate-600);
+  font-size: 0.95rem;
+}
+
+.userMenu button {
+  border: 1px solid var(--fb-slate-300);
+  background: white;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+}
+
+.workspaceSelect {
+  border: 1px solid var(--fb-slate-300);
+  background: white;
+  border-radius: var(--fb-radius-sm);
+  padding: 0.4rem 0.7rem;
+  max-width: 220px;
+}
+
+@media (max-width: 840px) {
+  .body {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--fb-slate-200);
+    padding: 0.65rem;
+  }
+
+  .nav a {
+    white-space: nowrap;
+    margin-bottom: 0;
+  }
+}
