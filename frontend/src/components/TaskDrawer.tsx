@@ -60,6 +60,8 @@ export function TaskDrawer({
     queryFn: () => taskApi.subtasks(workspaceId, projectId, task.id),
   })
 
+  const [error, setError] = useState('')
+
   const save = useMutation({
     mutationFn: () =>
       taskApi.update(workspaceId, projectId, task.id, {
@@ -71,16 +73,23 @@ export function TaskDrawer({
         label_ids: labelIds,
       }),
     onSuccess: async () => {
-      await qc.invalidateQueries({ queryKey: ['tasks', workspaceId, projectId] })
+      setError('')
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ['tasks', workspaceId, projectId] }),
+        qc.invalidateQueries({ queryKey: ['task', workspaceId, projectId, task.id] }),
+      ])
     },
+    onError: (err: Error) => setError(err.message || 'Failed to save task'),
   })
 
   const addComment = useMutation({
     mutationFn: () => taskApi.addComment(workspaceId, projectId, task.id, comment.trim()),
     onSuccess: async () => {
       setComment('')
+      setError('')
       await qc.invalidateQueries({ queryKey: ['comments', task.id] })
     },
+    onError: (err: Error) => setError(err.message || 'Failed to post comment'),
   })
 
   const addSubtask = useMutation({
@@ -204,6 +213,7 @@ export function TaskDrawer({
             </div>
           </div>
 
+          {error && <p style={{ color: 'var(--fb-danger)', margin: 0 }}>{error}</p>}
           <button type="button" className={styles.saveBtn} onClick={() => save.mutate()}>
             {save.isPending ? 'Saving…' : 'Save changes'}
           </button>

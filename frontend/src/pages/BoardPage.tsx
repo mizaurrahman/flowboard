@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
@@ -59,6 +59,10 @@ function TaskCard({
     id: task.id,
     data: { columnId: task.column_id },
   })
+  const suppressClick = useRef(false)
+  useEffect(() => {
+    if (isDragging) suppressClick.current = true
+  }, [isDragging])
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -70,7 +74,13 @@ function TaskCard({
       style={style}
       className={`${styles.task} ${isDragging ? styles.taskDragging : ''}`}
       type="button"
-      onClick={onOpen}
+      onClick={() => {
+        if (suppressClick.current) {
+          suppressClick.current = false
+          return
+        }
+        onOpen()
+      }}
       {...attributes}
       {...listeners}
     >
@@ -175,7 +185,13 @@ export function BoardPage() {
     return map
   }, [columns, tasks])
 
-  const selected = tasks.find((t) => t.id === selectedId) ?? null
+  const { data: selectedTask } = useQuery({
+    queryKey: ['task', workspaceId, projectId, selectedId],
+    queryFn: () => taskApi.get(workspaceId, projectId, selectedId!),
+    enabled: !!workspaceId && !!projectId && !!selectedId,
+  })
+  const selected =
+    selectedTask ?? tasks.find((t) => t.id === selectedId) ?? null
   const activeTask = tasks.find((t) => t.id === activeId) ?? null
 
   const createTask = useMutation({

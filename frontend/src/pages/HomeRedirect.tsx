@@ -1,11 +1,13 @@
-import { Navigate } from 'react-router-dom'
-import { useQuery } from '@tanstack/react-query'
+import { Navigate, useNavigate } from 'react-router-dom'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState, type FormEvent } from 'react'
 import { workspaceApi } from '../api/endpoints'
 import styles from './Workspace.module.css'
 
 export function HomeRedirect() {
-  const { data: workspaces, isLoading, refetch } = useQuery({
+  const navigate = useNavigate()
+  const qc = useQueryClient()
+  const { data: workspaces, isLoading } = useQuery({
     queryKey: ['workspaces'],
     queryFn: workspaceApi.list,
   })
@@ -22,8 +24,8 @@ export function HomeRedirect() {
     setBusy(true)
     try {
       const ws = await workspaceApi.create(name.trim())
-      await refetch()
-      window.location.href = `/w/${ws.id}`
+      await qc.invalidateQueries({ queryKey: ['workspaces'] })
+      navigate(`/w/${ws.id}`, { replace: true })
     } finally {
       setBusy(false)
     }

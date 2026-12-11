@@ -72,9 +72,9 @@ def list_tasks(
     if priority:
         q = q.filter(Task.priority == priority)
     if assignee_id:
-        q = q.join(TaskAssignee).filter(TaskAssignee.user_id == assignee_id)
+        q = q.filter(Task.assignees.any(TaskAssignee.user_id == assignee_id))
     if label_id:
-        q = q.join(TaskLabel).filter(TaskLabel.label_id == label_id)
+        q = q.filter(Task.label_links.any(TaskLabel.label_id == label_id))
     tasks = q.order_by(Task.position).all()
     return [serialize_task(t) for t in tasks]
 
